@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPS Einsatzplan</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f5f7; --sheet:#fff; --ink:#17212b; --ink-2:#4a5866; --muted:#7c8a97; --line:#dce2e8; --line-2:#c6cfd8;
+  --accent:#1f4e79; --accent-soft:#e3ecf5; --accent-ink:#fff; --busy:#c9d1da; --busy-ink:#55616e; --free:#e3f2e8; --free-ink:#2f7d4f;
+  --f-head:"Archivo","Arial Narrow",system-ui,sans-serif; --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#11161c; --sheet:#18202a; --ink:#e6ebf0; --ink-2:#aab6c2; --muted:#7f8c99; --line:#2a3542; --line-2:#3a4757;
+  --accent:#7fb0e0; --accent-soft:#1f3044; --accent-ink:#0d1620; --busy:#3a4655; --busy-ink:#b5c0cb; --free:#173527; --free-ink:#5cc08a; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#11161c; --sheet:#18202a; --ink:#e6ebf0; --ink-2:#aab6c2; --muted:#7f8c99; --line:#2a3542; --line-2:#3a4757;
+  --accent:#7fb0e0; --accent-soft:#1f3044; --accent-ink:#0d1620; --busy:#3a4655; --busy-ink:#b5c0cb; --free:#173527; --free-ink:#5cc08a; color-scheme:dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+h1{font:800 26px/1.1 var(--f-head);font-stretch:85%;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:var(--sheet)}
+.seg button{border:0;background:none;padding:8px 14px;font:600 14px var(--f-body);color:var(--ink-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{border:1px solid var(--line-2);background:var(--sheet);border-radius:8px;padding:7px 12px;font:600 14px var(--f-body);color:var(--ink);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--ink-2)}
+.nav{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.navt{display:inline-block;min-width:16em;text-align:center;font:700 18px var(--f-head);font-stretch:90%;white-space:nowrap;font-variant-numeric:tabular-nums}
+.navt small{display:block;font:500 12px var(--f-body);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line-2)}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--sheet);position:sticky;top:0;z-index:2;white-space:nowrap}
+thead th.now{color:var(--accent)}
+th.g{position:sticky;left:0;background:var(--sheet);z-index:1;font:700 14px var(--f-head);color:var(--ink);text-transform:none;letter-spacing:0;min-width:110px;white-space:nowrap}
+thead th.g{z-index:3}
+td+td,th+th{border-left:1px solid var(--line)}
+.c{border-radius:6px;padding:6px 8px;min-height:46px;font-size:13px;line-height:1.3}
+.c.e{background:color-mix(in srgb,var(--pc) 24%,var(--sheet));border-left:5px solid var(--pc)}
+.c.e b{display:block}
+.c.e .ma{color:var(--ink-2);font-size:12px}
+.c.b{background:repeating-linear-gradient(135deg,var(--busy) 0 6px,color-mix(in srgb,var(--busy) 60%,var(--sheet)) 6px 12px);color:var(--busy-ink);font-weight:600}
+.c.f{background:var(--free);color:var(--free-ink);font-weight:600}
+.c.n{min-height:0}
+tr.ext th.g{font-style:italic} .xt{display:block;font:600 10.5px var(--f-body);font-style:normal;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.strip i.n{background:transparent}
+.c.x{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--muted) 18%,transparent) 6px 8px);color:var(--muted)}
+th .off{display:block;font:600 10.5px var(--f-body);text-transform:none;letter-spacing:0;color:var(--muted)}
+tr.sum td,tr.sum th{background:var(--paper);font-size:12.5px}
+/* Quartal / Jahr: Tagesstreifen */
+td.wk{padding:4px 3px;min-width:58px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:26px}
+.strip i{border-radius:2px;display:block}
+.strip i.e{background:var(--pc)} .strip i.b{background:var(--busy)} .strip i.f{background:var(--free);outline:1px solid color-mix(in srgb,var(--free-ink) 35%,transparent);outline-offset:-1px} .strip i.x{background:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--muted) 30%,transparent) 3px 4px)}
+.jahr td.wk{min-width:26px;padding:3px 1px}.jahr .strip{gap:1px;height:22px}
+.jahr thead th{font-size:10.5px;padding:4px 1px;text-align:center}
+.qtr thead th{text-align:center}
+.mon{display:block;font-weight:700;color:var(--ink);font-size:11px}
+.prov{margin:12px 0 0;font-size:13px;color:var(--ink-2)}
+.prov b{color:var(--ink)}
+.pj{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pj span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 6px;border-radius:999px;background:color-mix(in srgb,var(--pc) 20%,var(--sheet));border:1px solid color-mix(in srgb,var(--pc) 50%,var(--line));font-size:13px}
+.pj i{width:10px;height:10px;border-radius:50%;background:var(--pc)}
+.pj button{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 7px;border-radius:999px;background:color-mix(in srgb,var(--pc) 20%,var(--sheet));border:1px solid color-mix(in srgb,var(--pc) 50%,var(--line));font:500 13px var(--f-body);color:var(--ink);cursor:pointer}
+.pj button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pc);font-weight:700}
+.pj button.off{opacity:.45}
+.pj button.pall{--pc:var(--ink-2);background:var(--sheet)}
+.pj .dl{margin-left:auto;border-radius:8px;--pc:var(--line-2);background:var(--sheet);font-weight:600}
+.c.e.dim,.strip i.e.dim{opacity:.22}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.login{max-width:380px;margin:40px auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:22px}
+.login h2{margin:0 0 6px;font:700 19px var(--f-head)} .login p{margin:0 0 14px;color:var(--ink-2);font-size:14px}
+.login input[type=password]{width:100%;font:16px var(--f-body);padding:10px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--sheet);color:var(--ink)}
+.login .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.login .err{color:#b3261e;font-size:13px;min-height:1.2em;margin-top:8px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.foot{margin-top:12px;font-size:12px;color:var(--muted)}
+@media (max-width:640px){ .wrap{padding:12px} h1{font-size:21px} .navt{min-width:9.5em;font-size:15px} .nav{width:100%;justify-content:space-between} .c{min-height:40px;padding:5px;font-size:12px} }
+@media print{ body{background:#fff} .bar .noprint,.noprint{display:none!important} .panel{overflow:visible;border:0} thead th{position:static} th.g{position:static} @page{size:A4 landscape;margin:10mm} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header><div><h1 id="hT">CPS Einsatzplan</h1><div class="sub" id="hS">cps Schneider GmbH · Montage Betonfertigteile</div></div>
+    <span class="noprint" style="display:flex;gap:8px"><button class="btn" id="pr" hidden>🖨 Drucken / PDF</button><button class="btn" id="out" hidden>Abmelden</button></span></header>
+  <div id="app"><div class="empty">Lade Einsatzplan …</div></div>
+</div>
+<script>
+const S={view:"woche", off:0, plan:null, filt:new Set()};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WD=["Mo","Di","Mi","Do","Fr","Sa"], MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const fD=iso=>{ const [y,m,d]=iso.split("-"); return `${d}.${m}.`; };
+const PAL=["#2f6fb0","#c2662d","#2f8a5b","#8a4fb0","#b0912f","#2f9aa6","#b04f6f","#5b7a2f"];
+const pc=p=>{ const L=(S.plan.projekte||[]).map(x=>x.nr); const i=L.indexOf(p); return PAL[(i<0?L.length:i)%PAL.length]; };
+try{ const v=localStorage.getItem("ep_view"); if (v) S.view=v; }catch(e){}
+function cellHtml(c){
+  if (c.s==="e") return `<div class="c e ${S.filt.size&&!S.filt.has(c.p)?"dim":""}" style="--pc:${pc(c.p)}"><b>${esc(c.p)} ${esc(c.b)}</b>${c.n?`<span>${String(c.n).replace(".",",")} Pers.</span>`:""}${c.ma?`<div class="ma">${esc(c.ma.join(", "))}</div>`:""}</div>`;
+  if (c.s==="b") return `<div class="c b">belegt</div>`;
+  if (c.s==="x") return `<div class="c x"></div>`;
+  if (c.s==="n") return `<div class="c n"></div>`;
+  return `<div class="c f">frei</div>`;
+}
+function curIdx(){ return Math.max(0, Math.min(S.plan.weeks.length-1, S.off)); }
+function viewWoche(){
+  const W=S.plan.weeks[curIdx()]; const td=new Date().toISOString().slice(0,10);
+  const freeDay=W.days.map((d,i)=>W.rows.filter(r=>!r.x && r.c[i] && r.c[i].s==="f").length);
+  return `<div class="panel"><table><thead><tr><th class="g">Gruppe</th>${W.days.map(d=>`<th class="${d.iso===td?"now":""}">${WD[new Date(d.iso+"T12:00:00Z").getUTCDay()-1]} ${fD(d.iso)}${d.off?`<span class="off">${esc(d.off)}</span>`:""}</th>`).join("")}</tr></thead>
+    <tbody>${W.rows.map(r=>`<tr class="${r.x?"ext":""}"><th class="g">${esc(r.g)}${r.x?`<small class="xt">extern</small>`:""}</th>${r.c.map(c=>`<td>${cellHtml(c)}</td>`).join("")}</tr>`).join("")}
+    <tr class="sum"><th class="g">Freie Gruppen</th>${freeDay.map((n,i)=>`<td>${W.days[i].off?"–":n}</td>`).join("")}</tr></tbody></table></div>
+    ${W.prov.length?`<p class="prov"><b>Provisorisch vorgemerkt:</b> ${W.prov.map(p=>`${WD[p.d]} ${esc(p.p)} ${esc(p.b)}${p.n?` (${String(p.n).replace(".",",")} Pers.)`:""}`).join(" · ")}</p>`:""}`;
+}
+function stripHtml(W, r){ return `<div class="strip">${r.c.map((c,i)=>`<i class="${c.s} ${c.s==="e"&&S.filt.size&&!S.filt.has(c.p)?"dim":""}" ${c.s==="e"?`style="--pc:${pc(c.p)}"`:""} title="${WD[i]} ${fD(W.days[i].iso)}: ${esc(c.s==="e"?c.p+" "+c.b:c.s==="b"?"belegt":c.s==="x"?(W.days[i].off||"arbeitsfrei"):"frei")}"></i>`).join("")}</div>`; }
+function viewMulti(n, cls){
+  const i0=curIdx(); const WS=S.plan.weeks.slice(i0, i0+n); const cur=S.plan.weeks[0].key;
+  let lastM=-1;
+  const head=WS.map(W=>{ const m=new Date(W.mo+"T12:00:00Z").getUTCMonth(); const lab=m!==lastM?`<span class="mon">${MON[m].slice(0,3)}</span>`:""; lastM=m; return `<th class="${W.key===cur?"now":""}">${lab}KW ${W.kw}</th>`; }).join("");
+  const G=[]; const isX={}; WS.forEach(W=>W.rows.forEach(r=>{ if (!G.includes(r.g)) G.push(r.g); if (r.x) isX[r.g]=1; }));
+  return `<div class="panel"><table class="${cls}"><thead><tr><th class="g">Gruppe</th>${head}</tr></thead><tbody>
+    ${G.map(g=>`<tr class="${isX[g]?"ext":""}"><th class="g">${esc(g)}${isX[g]?`<small class="xt">extern</small>`:""}</th>${WS.map(W=>{ const r=W.rows.find(x=>x.g===g); return `<td class="wk">${r?stripHtml(W, r):""}</td>`; }).join("")}</tr>`).join("")}
+    <tr class="sum"><th class="g">Freie Gruppentage</th>${WS.map(W=>`<td class="wk" style="text-align:center">${W.rows.reduce((s,r)=>s+(r.x?0:r.c.filter(c=>c.s==="f").length),0)}</td>`).join("")}</tr></tbody></table></div>`;
+}
+/* Montagetermine als Liste (CSV mit Semikolon, öffnet direkt in Excel) */
+function downloadCsv(){
+  const P=S.plan; const WDL=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"]; const q=v=>{ v=String(v??""); return /[;"\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v; };
+  const rows=[["Datum","Wochentag","KW","Projekt","Bezeichnung","Gruppe","Personen",...(P.namen?["Mitarbeiter"]:[]),"Status"]];
+  for (const W of P.weeks){ W.rows.forEach(r=>r.c.forEach((c,i)=>{ if (c.s!=="e" || (S.filt.size && !S.filt.has(c.p))) return; const d=W.days[i].iso;
+      rows.push([`${d.slice(8,10)}.${d.slice(5,7)}.${d.slice(0,4)}`, WDL[i], W.kw, c.p, c.b, r.g, String(c.n||"").replace(".",","), ...(P.namen?[(c.ma||[]).join(", ")]:[]), "geplant"]); }));
+    (W.prov||[]).forEach(x=>{ if (S.filt.size && !S.filt.has(x.p)) return; const d=W.days[x.d] ? W.days[x.d].iso : W.mo;
+      rows.push([`${d.slice(8,10)}.${d.slice(5,7)}.${d.slice(0,4)}`, WDL[x.d], W.kw, x.p, x.b, "", String(x.n||"").replace(".",","), ...(P.namen?[""]:[]), "provisorisch"]); }); }
+  rows.sort((a,b)=>a===rows[0]?-1:b===rows[0]?1:(a[0].split(".").reverse().join("")+a[3]).localeCompare(b[0].split(".").reverse().join("")+b[3]));
+  const csv="﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n");
+  const name=`Montagetermine_${P.kunde.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/[^A-Za-z0-9]+/g,"_")}${S.filt.size?"_"+[...S.filt].join("-"):""}_${new Date().toISOString().slice(0,10)}.csv`;
+  const blob=new Blob([csv], {type:"text/csv;charset=utf-8"});
+  if (S.dl){ blob.text().then(t=>S.dl.save({filename:name, data:t})).catch(()=>{}); return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function render(){
+  const P=S.plan; if (!P){ return; }
+  $("#hT").textContent=`CPS Einsatzplan · ${P.kunde}`; document.title=`CPS Einsatzplan ${P.kunde}`;
+  const n=S.view==="woche"?1:S.view==="quartal"?13:52; S.off=Math.max(0, Math.min(P.weeks.length-n, S.off));
+  const i0=curIdx(); const W0=P.weeks[i0], W1=P.weeks[Math.min(P.weeks.length-1, i0+n-1)];
+  const title = n===1 ? `KW ${W0.kw} / ${W0.y}<small>${fD(W0.days[0].iso)} – ${fD(W0.days[W0.days.length-1].iso)}${W0.y}</small>` : `KW ${W0.kw}/${W0.y} – KW ${W1.kw}/${W1.y}<small>${n} Wochen</small>`;
+  $("#app").innerHTML=`<div class="bar"><div class="seg" role="group" aria-label="Ansicht">${[["woche","Woche"],["quartal","Quartal"],["jahr","Jahr"]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${S.view===k}">${l}</button>`).join("")}</div>
+      <span class="nav"><button class="btn noprint" data-nav="-1" aria-label="Zurück" ${i0<=0?"disabled":""}>‹</button><span class="navt">${title}</span><button class="btn noprint" data-nav="1" aria-label="Weiter" ${i0+n>=P.weeks.length?"disabled":""}>›</button><button class="btn noprint" data-nav="0">Heute</button></span></div>
+    ${P.projekte.length?`<div class="pj" role="group" aria-label="Projekte filtern">${P.projekte.length>1?`<button class="pall" data-pf="" aria-pressed="${!S.filt.size}">Alle Projekte</button>`:""}${P.projekte.map(p=>`<button style="--pc:${pc(p.nr)}" data-pf="${esc(p.nr)}" aria-pressed="${S.filt.has(p.nr)}" class="${S.filt.size&&!S.filt.has(p.nr)?"off":""}"><i></i>${esc(p.nr)} ${esc(p.bez)}${p.status==="geplant"?" <small>(geplant)</small>":""}</button>`).join("")}
+      <button class="btn noprint dl" id="dlCsv" title="Montagetermine der gewählten Projekte als Liste (Excel)">⬇ Liste herunterladen</button></div>`:""}
+    <div class="legend"><span><i class="sw" style="background:${PAL[0]}"></i>Ihr Projekt</span><span><i class="sw" style="background:var(--busy)"></i>belegt (anderes Projekt)</span><span><i class="sw" style="background:var(--free)"></i>frei</span><span><i class="sw" style="background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line-2) 3px 4px)"></i>arbeitsfrei</span></div>
+    ${S.view==="woche"?viewWoche():S.view==="quartal"?viewMulti(13,"qtr"):viewMulti(52,"jahr")}
+    <div class="foot">Stand ${esc(P.at.replace("T"," "))} · Planung kann sich ändern. Bei Fragen: cps Schneider GmbH.</div>`;
+  document.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{ const nr=b.dataset.pf; if (!nr) S.filt.clear(); else if (S.filt.has(nr)) S.filt.delete(nr); else S.filt.add(nr); render(); });
+  const dl=$("#dlCsv"); if (dl) dl.onclick=downloadCsv;
+  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ S.view=b.dataset.v; try{ localStorage.setItem("ep_view", S.view); }catch(e){} render(); });
+  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{ const d=Number(b.dataset.nav); S.off = d===0 ? 0 : S.off + d*n; render(); });
+}
+$("#pr").onclick=()=>window.print();
+/* Daten liegen verschlüsselt in plan.enc (AES-GCM, Schlüssel aus dem Passwort über PBKDF2) */
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sha256hex(bytes){ const h=await crypto.subtle.digest("SHA-256", bytes); return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+async function decrypt(enc, wer, pw){
+  const k=new TextEncoder(); const us=b64(enc.us); const w=k.encode(String(wer||"").trim().toLowerCase());
+  const buf=new Uint8Array(us.length+w.length); buf.set(us); buf.set(w, us.length);
+  const uid=(await sha256hex(buf)).slice(0,24); const z=(enc.keys||[]).find(x=>x.u===uid); if (!z) throw new Error("user");
+  const base=await crypto.subtle.importKey("raw", k.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const kek=await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(z.s), iterations:enc.it, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const raw=await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(z.i)}, kek, b64(z.w));
+  const key=await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(enc.iv)}, key, b64(enc.ct));
+  let out=pt;
+  if (enc.z){ const st=new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip")); out=await new Response(st).arrayBuffer(); }
+  return JSON.parse(new TextDecoder().decode(out));
+}
+let ENC=null;
+async function loadEnc(){ const r=await fetch("plan.enc?t="+Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error("http "+r.status); ENC=await r.json(); }
+function loginForm(msg){
+  $("#app").innerHTML=`<form class="login" id="lf"><h2>Anmeldung</h2><p>Bitte Name oder E-Mail und das Passwort eingeben, das Sie von cps Schneider erhalten haben.</p>
+    <input type="text" id="wer" autocomplete="username" aria-label="Name oder E-Mail" placeholder="Name oder E-Mail" required style="margin-bottom:8px">
+    <input type="password" id="pw" autocomplete="current-password" aria-label="Passwort" placeholder="Passwort" required>
+    <div class="row"><label class="note"><input type="checkbox" id="keep" checked> auf diesem Gerät merken</label><button class="btn primary" type="submit">Öffnen</button></div>
+    <div class="err" id="er">${esc(msg||"")}</div></form>`;
+  $("#wer").focus();
+  $("#lf").onsubmit=async e=>{ e.preventDefault(); const wer=$("#wer").value, pw=$("#pw").value; $("#er").textContent="Prüfe …";
+    try{ S.plan=await decrypt(ENC, wer, pw); try{ if ($("#keep").checked) localStorage.setItem("ep_login", JSON.stringify({wer, pw})); else localStorage.removeItem("ep_login"); }catch(_){}
+      $("#pr").hidden=false; $("#out").hidden=false; render(); }
+    catch(_){ $("#er").textContent="Name/E-Mail oder Passwort falsch."; } };
+}
+async function start(){
+  try{ await loadEnc(); }catch(e){ $("#app").innerHTML=`<div class="empty">Der Einsatzplan ist gerade nicht erreichbar. Bitte später nochmals versuchen.</div>`; return; }
+  let L=null; try{ L=JSON.parse(localStorage.getItem("ep_login")||"null"); }catch(_){}
+  if (L){ try{ S.plan=await decrypt(ENC, L.wer, L.pw); $("#pr").hidden=false; $("#out").hidden=false; render(); return; }catch(_){ try{ localStorage.removeItem("ep_login"); }catch(__){} loginForm("Ihr Zugang ist nicht mehr gültig. Bitte neu anmelden."); return; } }
+  loginForm();
+}
+$("#out").onclick=()=>{ try{ localStorage.removeItem("ep_login"); }catch(_){} S.plan=null; $("#pr").hidden=true; $("#out").hidden=true; loginForm(); };
+/* alle 10 Minuten neu laden, wenn angemeldet */
+setInterval(async()=>{ if (!S.plan) return; let L=null; try{ L=JSON.parse(localStorage.getItem("ep_login")||"null"); }catch(_){} if (!L) return;
+  try{ await loadEnc(); }catch(_){ return; } try{ S.plan=await decrypt(ENC, L.wer, L.pw); render(); }catch(_){ S.plan=null; try{ localStorage.removeItem("ep_login"); }catch(__){} $("#pr").hidden=true; $("#out").hidden=true; loginForm("Ihr Zugang ist nicht mehr gültig."); } }, 600000);
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+name: Einsatzplan aktualisieren
+on:
+  schedule:
+    - cron: "41 5-18 * * 1-6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: plan
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/aktualisieren.py
+        env:
+          PLAN_URL: ${{ secrets.PLAN_URL }}
+      - run: |
+          git config user.name "cps-einsatzplan"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Einsatzplan aktualisiert" && git push)
